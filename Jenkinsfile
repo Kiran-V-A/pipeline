@@ -2,6 +2,7 @@ pipeline {
     agent any
     
     stages {
+        
         stage('Checkout') {
             steps {
                 checkout scm
@@ -11,7 +12,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat '"C:\\Users\\avkir\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe" -m py_compile app.py'
+                bat 'python -m py_compile app.py'
             }
         }
 
