@@ -11,7 +11,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat 'python -m py_compile app.py'
+                bat '"C:\\Users\\avkir\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe" -m py_compile app.py'
             }
         }
 
