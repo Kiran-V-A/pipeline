@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:5000"
+        REGISTRY = "127.0.0.1:5000"
         IMAGE_NAME = "student-demo-app"
         PYTHON = "C:/Users/avkir/AppData/Local/Python/pythoncore-3.15-64/python.exe"
         DOCKER = "C:/Users/avkir/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"
