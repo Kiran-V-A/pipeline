@@ -1,12 +1,37 @@
-from flask import Flask
-import os
 
-app = Flask(__name__)
+import unittest
 
-@app.route("/")
-def home():
-    version = os.getenv("APP_VERSION", "v1.0")
-    return f"<h1>Hello Students! Running Container Build: {version}</h1>"
+# Application code
+def add(a, b):
+    return a + b
 
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+
+# Automated test cases
+class TestCalculator(unittest.TestCase):
+
+    def test_add(self):
+        self.assertEqual(add(20, 20), 40)
+
+    def test_subtract(self):
+        self.assertEqual(subtract(30, 10), 40)
+
+    def test_multiply(self):
+        self.assertEqual(multiply(5, 4), 20)
+
+
+# Main application
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+
+    print("Student Calculator Application")
+    print("Addition:", add(20, 20))
+    print("Subtraction:", subtract(30, 10))
+    print("Multiplication:", multiply(5, 4))
+
+    print("\nExecuting Automated Tests...\n")
+    unittest.main(argv=['first-arg-is-ignored'], exit=False)
