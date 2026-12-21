@@ -1,13 +1,10 @@
-```groovy
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "student-demo-app"
-
         PYTHON = "C:/Users/avkir/AppData/Local/Python/pythoncore-3.15-64/python.exe"
-
         DOCKER = "C:/Users/avkir/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"
     }
 
@@ -16,7 +13,6 @@ pipeline {
     }
 
     stages {
-
         stage('1. Checkout Code') {
             steps {
                 echo "Downloading source code from GitHub..."
@@ -43,7 +39,6 @@ pipeline {
                 bat '"%DOCKER%" --version'
 
                 echo "Building Docker image..."
-
                 bat '"%DOCKER%" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% -t %REGISTRY%/%IMAGE_NAME%:latest .'
 
                 echo "Docker image built successfully!"
@@ -53,11 +48,9 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 echo "Pushing versioned Docker image..."
-
                 bat '"%DOCKER%" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
 
                 echo "Pushing latest Docker image..."
-
                 bat '"%DOCKER%" push %REGISTRY%/%IMAGE_NAME%:latest'
 
                 echo "Docker images pushed successfully!"
@@ -85,4 +78,3 @@ pipeline {
         }
     }
 }
-```
